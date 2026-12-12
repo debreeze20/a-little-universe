@@ -340,7 +340,7 @@ input[type=range]{flex:1;min-width:160px;accent-color:var(--gold);height:30px}
     <div class="langs"><span>Happy birthday</span><span>Joyeux anniversaire</span><span lang="ar">عيد ميلاد سعيد</span><span lang="id">Selamat ulang tahun</span></div>
     <div class="bb"><button class="ghost" id="shoot">Make a wish on a shooting star ✦</button><button class="ghost" data-map style="border-color:var(--cos)">Explore the universe</button></div>
     <div class="bmsg" id="bmsg" aria-live="polite"></div>
-    <p class="credit">Music: Antonio Vivaldi, <i>The Four Seasons</i> — Summer, II. Adagio · performed by John Harrison with the Wichita State University Chamber Players · <a href="https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_2_Adagio_-_John_Harrison_violin.oga" target="_blank" rel="noopener">CC BY-SA</a></p>
+    <p class="credit">Music: an original remix, arranged and produced for J.</p>
   </div>
 </section>
 
@@ -413,7 +413,7 @@ input[type=range]{flex:1;min-width:160px;accent-color:var(--gold);height:30px}
   <div class="cur-t"><b id="cnum">01 / 09</b><span id="ctit">The Universe</span></div>
   <div class="segs" id="segs"></div>
   <div class="ctl">
-    <button id="aud" aria-label="Play music" title="Music: Vivaldi, Summer – Adagio">♪</button>
+    <button id="aud" aria-label="Play music" title="Music: an original remix">♪</button>
     <button data-map aria-label="Open universe map" title="Universe map">✦</button>
     <button id="prev" aria-label="Previous scene">←</button>
     <button id="next" aria-label="Next scene">→</button>
@@ -532,8 +532,8 @@ function closeMap(){$('map').classList.remove('open')}
 document.querySelectorAll('[data-map]').forEach(b=>b.onclick=openMap);
 $('mclose').onclick=closeMap;
 
-/* ================= AUDIO: Vivaldi, Summer – Adagio (John Harrison, CC BY-SA) ================= */
-const bgm=new Audio('music/vivaldi-summer-adagio.mp3');bgm.loop=true;bgm.preload='none';bgm.volume=0;
+/* ================= AUDIO: original remix ================= */
+const bgm=new Audio('music/remix.mp3');bgm.loop=true;bgm.preload='none';bgm.volume=0;
 let fadeT=0;
 function fadeTo(v,done){clearInterval(fadeT);fadeT=setInterval(()=>{const d=v-bgm.volume;if(Math.abs(d)<.02){bgm.volume=v;clearInterval(fadeT);done&&done();return}bgm.volume=Math.min(1,Math.max(0,bgm.volume+Math.sign(d)*.02))},60)}
 function setMusic(on){
