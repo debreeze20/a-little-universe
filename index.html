@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Universe Called J</title>
+<meta name="claude:search" content="An immersive birthday exhibition for J made of nine full-screen interactive scenes, explored like a small universe with a star map, next and previous controls and swipe. Scenes include a map linking Indonesia with France and Algeria, two orbits that intersect, a constellation of music and interests with live waveforms, an annotated manuscript after Dostoevsky, a cosmic scale explorer, a museum archive with a lightbox, a sealed letter and a closing greeting. Midnight navy, ivory and antique gold with serif type, like a NASA or planetarium experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--mid:#0B1120;--obs:#14243B;--cos:#253B58;--sil:#B8C2D1;--dus:#788CA8;--ivo:#F1EDE4;--gold:#B9A477;--char:#171A20;--nav:64px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--mid);color:var(--sil);font:300 16px/1.7 "DM Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;color:var(--ivo);line-height:1.05;margin:0}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.lab{font-size:12px;letter-spacing:.14em;color:var(--gold);margin:0 0 16px;text-transform:uppercase}
+.ghost{background:none;border:1px solid var(--gold);color:var(--ivo);padding:12px 24px;min-height:48px;letter-spacing:.06em;transition:background .4s,color .4s}
+.ghost:hover{background:var(--gold);color:var(--mid)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.scene{position:fixed;inset:0 0 var(--nav) 0;z-index:1;overflow-y:auto;overflow-x:hidden;display:none;padding:56px clamp(18px,5vw,64px) 40px}
+.scene.act{display:block}
+.inner{max-width:1240px;margin:0 auto;min-height:100%;display:flex;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- 01 UNIVERSE -->
+<style>
+#universe .inner{justify-content:center;text-align:center;flex-direction:column}
+.u-date{font-family:"Cormorant Garamond",serif;letter-spacing:.4em;color:var(--gold);font-size:16px}
+#universe h1{font-size:clamp(40px,8.4vw,112px);letter-spacing:.05em;margin-top:18px;transition:transform .3s ease-out}
+#universe h1 span{display:block;font-family:"Playfair Display",serif;font-style:italic;letter-spacing:0;color:var(--gold);font-size:.5em;margin-top:.15em}
+.u-sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(19px,2.4vw,26px);max-width:30em;margin:24px auto 0}
+.u-tag{color:var(--dus);font-size:14px;margin-top:12px}
+.u-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.u-btns .alt{border-color:var(--cos);color:var(--sil)}
+.ring{position:absolute;left:50%;top:50%;width:min(86vmin,760px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.35}
+.ring circle{fill:none;stroke:var(--cos)}
+.ring .sat{fill:var(--gold);stroke:none}
+.ring g{transform-origin:380px 380px;animation:spin 60s linear infinite}
+.ring g:nth-child(2){animation-duration:90s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<section class="scene" id="universe" data-t="The Universe" data-d="Where the journey begins: a small universe, called J." data-m="sun">
+  <svg class="ring" viewBox="0 0 760 760" aria-hidden="true"><g><circle cx="380" cy="380" r="300"/><circle class="sat" cx="680" cy="380" r="4"/></g><g><circle cx="380" cy="380" r="220" stroke-dasharray="2 8"/><circle class="sat" cx="380" cy="160" r="3"/></g></svg>
+  <div class="inner">
+    <div class="u-date">12 . 12 . 2026</div>
+    <h1 id="utitle">A LITTLE UNIVERSE <span>called J</span></h1>
+    <p class="u-sub">Some people enter our lives quietly, yet leave an entire universe behind.</p>
+    <p class="u-tag">For someone who will always be a beautiful part of my universe.</p>
+    <div class="u-btns"><button class="ghost" data-go="next">Begin the journey →</button><button class="ghost alt" data-map>Explore the universe</button></div>
+  </div>
+</section>
+
+<!-- 02 TWO WORLDS -->
+<style>
+.tw{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:44px;width:100%;align-items:center}
+.tw h2{font-size:clamp(40px,5.4vw,72px)}
+.tw h2 em{color:var(--gold);font-family:"Playfair Display",serif}
+.tw p{max-width:28em}
+.mapbox{border:1px solid var(--cos);background:rgba(20,36,59,.45);padding:10px}
+.mapbox svg{width:100%;display:block}
+.grat line{stroke:var(--cos);stroke-width:.6}
+.grat .eq{stroke:var(--dus);stroke-dasharray:3 5}
+.mapbox text{font:10px "DM Sans",sans-serif;fill:var(--dus)}
+.arc{fill:none;stroke:var(--gold);stroke-width:1.4;stroke-dasharray:6 5}
+.mk{cursor:pointer}
+.mk .p{fill:var(--ivo)}.mk .h{fill:none;stroke:var(--gold);transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.6);opacity:0}}
+.mk text.n{font:15px "Cormorant Garamond",serif;fill:var(--ivo)}
+.mk.sel text.n{fill:var(--gold)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--cos);border:1px solid var(--cos);margin-top:14px}
+.readout div{background:var(--mid);padding:12px 14px}
+.readout small{display:block;font-size:11px;letter-spacing:.1em;color:var(--dus);text-transform:uppercase}
+.readout b{font:400 22px "Cormorant Garamond",serif;color:var(--ivo)}
+.clock{margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clock label{font-size:13px;color:var(--dus)}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--gold);height:30px}
+.mnote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;color:var(--ivo);min-height:3.2em;margin-top:10px}
+@media(max-width:860px){.tw{grid-template-columns:1fr;gap:20px}.readout b{font-size:16px}.readout div{padding:10px}.mk text.n{font-size:22px}.mapbox text{font-size:14px}}
+</style>
+<section class="scene" id="two-worlds" data-t="Two Worlds" data-d="Indonesia and France–Algeria, joined by a single line of light." data-m="globe">
+  <div class="inner"><div class="tw">
+    <div>
+      <p class="lab">Scene 02 · Coordinates</p>
+      <h2>Two <em>worlds</em></h2>
+      <p>One of us in Indonesia. One of us carrying two homes at once: France and Algeria. Touch a marker to read its coordinates, and move the clock to see the hours between us.</p>
+      <p class="mnote" id="mnote"></p>
+    </div>
+    <div>
+      <div class="mapbox"><svg id="wmap" viewBox="0 0 800 400" aria-label="World coordinate chart with Indonesia, France and Algeria"></svg></div>
+      <div class="readout"><div><small>Distance</small><b id="dist">—</b></div><div><small>Light travel</small><b id="ltime">—</b></div><div><small>Time difference</small><b>6 hours</b></div></div>
+      <div class="clock"><label for="hr">Time in Indonesia</label><input type="range" id="hr" min="0" max="23" value="22"><span id="clk" class="it" style="color:var(--ivo)"></span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 03 INTERSECTION -->
+<style>
+.ix{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;width:100%;align-items:center}
+.ix svg{width:100%;max-width:600px;margin:0 auto;display:block;max-height:68svh}
+.ix h2{font-size:clamp(40px,5.4vw,72px)}
+.ix h2 em{color:var(--gold);font-family:"Playfair Display",serif}
+.ixcap{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.4;color:var(--ivo);min-height:5em;margin:20px 0}
+.ixcap small{display:block;font:12px "DM Sans",sans-serif;letter-spacing:.14em;color:var(--gold);margin-bottom:8px;text-transform:uppercase}
+.ixc{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.flash{opacity:0;transition:opacity .5s}
+@media(max-width:860px){.ix{grid-template-columns:1fr;gap:10px}.ix svg{max-height:42svh}.ixcap{font-size:20px;min-height:4.4em}}
+</style>
+<section class="scene" id="intersection" data-t="The Intersection" data-d="Two trajectories that cross once, in late August 2024." data-m="cross">
+  <div class="inner"><div class="ix">
+    <svg id="ixsvg" viewBox="0 0 600 600" aria-label="Two orbital trajectories meeting at one point">
+      <circle cx="230" cy="300" r="180" fill="none" stroke="#788CA8" stroke-width=".8" stroke-dasharray="2 6"/>
+      <circle cx="370" cy="300" r="180" fill="none" stroke="#B9A477" stroke-width=".8" stroke-dasharray="2 6"/>
+      <path id="trA" fill="none" stroke="#B8C2D1" stroke-width="1.6"/><path id="trB" fill="none" stroke="#B9A477" stroke-width="1.6"/>
+      <circle class="flash" id="flash" cx="300" cy="134" r="34" fill="#F1EDE4" opacity="0"/>
+      <circle cx="300" cy="134" r="3" fill="none" stroke="#F1EDE4"/>
+      <text x="314" y="126" fill="#788CA8" font-size="12" font-family="DM Sans">t₀ · AUG 2024</text>
+      <circle id="bA" r="8" fill="#B8C2D1"/><circle id="bB" r="8" fill="#B9A477"/>
+      <text id="lA" fill="#B8C2D1" font-size="15" font-family="Cormorant Garamond" font-style="italic">Indonesia</text>
+      <text id="lB" fill="#B9A477" font-size="15" font-family="Cormorant Garamond" font-style="italic">J</text>
+    </svg>
+    <div>
+      <p class="lab">Scene 03 · Leo bot</p>
+      <h2>The <em>intersection</em></h2>
+      <div class="ixcap" id="ixcap" aria-live="polite"></div>
+      <div class="ixc"><input type="range" id="ixr" min="-100" max="100" value="-100" aria-label="Move through time"><button class="ghost" id="ixplay">Play</button></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 04 FREQUENCIES -->
+<style>
+.fq{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;width:100%;align-items:center}
+.fq h2{font-size:clamp(40px,5.4vw,72px)}
+.fq h2 em{color:var(--gold);font-family:"Playfair Display",serif}
+#fsvg{width:100%;display:block;max-height:62svh}
+#fsvg .nd{cursor:pointer}
+#fsvg .nd .o{fill:none;stroke:var(--gold);stroke-width:.8;transition:r .4s}
+#fsvg .nd.sel .o{stroke-width:1.6}
+#fsvg .nd text{font:20px "Cormorant Garamond",serif;fill:var(--ivo)}
+#fsvg .nd.sel text{fill:var(--gold)}
+#fsvg line{stroke:var(--gold);stroke-width:.6;opacity:.4}
+.scope{border:1px solid var(--cos);background:rgba(11,17,32,.7);margin-top:18px}
+.scope svg{width:100%;height:120px;display:block}
+.scope .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;color:var(--dus);padding:8px 12px;border-top:1px solid var(--cos);text-transform:uppercase}
+.fdesc h3{font-size:32px;color:var(--gold);margin-top:18px}
+.fdesc p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.5;color:var(--ivo);margin:8px 0 0}
+@media(max-width:860px){.fq{grid-template-columns:1fr;gap:6px}#fsvg{max-height:36svh}#fsvg .nd text{font-size:30px}.scope svg{height:80px}.fdesc p{font-size:17px}}
+</style>
+<section class="scene" id="frequencies" data-t="Frequencies" data-d="The things we both loved, each with its own signal." data-m="wave">
+  <div class="inner"><div class="fq">
+    <svg id="fsvg" viewBox="0 0 640 460" aria-label="Constellation of shared interests"></svg>
+    <div>
+      <p class="lab">Scene 04 · Shared signals</p>
+      <h2>Frequencies <em>in common</em></h2>
+      <div class="scope"><svg id="scope" viewBox="0 0 400 120" preserveAspectRatio="none"><line x1="0" y1="60" x2="400" y2="60" stroke="#253B58"/><path id="wave" fill="none" stroke="#B9A477" stroke-width="1.6"/></svg><div class="meta"><span id="wname"></span><span id="whz"></span></div></div>
+      <div class="fdesc" id="fdesc" aria-live="polite"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 05 HUMAN CONDITION -->
+<style>
+#human-condition{background:radial-gradient(ellipse at 30% 20%,rgba(185,164,119,.08),transparent 60%)}
+.hc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:36px;width:100%;align-items:start;padding:20px 0}
+.ms{background:var(--ivo);color:#2b2620;padding:clamp(26px,5vw,56px);box-shadow:0 30px 90px rgba(0,0,0,.55);position:relative}
+.ms::after{content:"";position:absolute;inset:12px;border:1px solid #d9cfb8;pointer-events:none}
+.ms .hd{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:#8a7648;text-transform:uppercase;margin-bottom:22px}
+.ms h2{color:#2b2620;font-size:clamp(34px,4.4vw,54px);margin-bottom:20px}
+.ms h2 em{font-family:"Playfair Display",serif;color:#7d6c45}
+.ms p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.6;margin:0 0 1em}
+.ann{background:none;border:0;padding:0;color:#7d4a2c;font:inherit;border-bottom:1px solid #b9a477;cursor:pointer}
+.ann.sel{background:rgba(185,164,119,.28)}
+.ann sup{font-family:"DM Sans",sans-serif;font-size:11px;color:#8a7648;margin-left:2px}
+.qt{font-family:"Playfair Display",serif;font-style:italic;font-size:20px!important;border-left:1px solid #b9a477;padding-left:18px;color:#4a3f30}
+.qt small{display:block;font:12px "DM Sans",sans-serif;font-style:normal;color:#8a7648;margin-top:6px}
+.margin{position:sticky;top:0}
+.margin .lab{margin-top:6px}
+.mn{border-top:1px solid var(--cos);padding-top:16px}
+.mn h3{font-size:28px;color:var(--gold)}
+.mn p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.5;color:var(--ivo)}
+.mn .tip{color:var(--dus);font:13px "DM Sans",sans-serif}
+@media(max-width:860px){.hc{grid-template-columns:1fr}.margin{position:static}.ms p{font-size:18px}}
+</style>
+<section class="scene" id="human-condition" data-t="The Human Condition" data-d="A manuscript on love, freedom and contradiction, after Dostoevsky." data-m="book">
+  <div class="inner"><div class="hc">
+    <article class="ms">
+      <div class="hd"><span>Manuscript · after Dostoevsky</span><span>fol. 12</span></div>
+      <h2>On the <em>human condition</em></h2>
+      <p>Every person carries a world of <button class="ann" data-a="0">contradictions<sup>i</sup></button>: tenderness and stubbornness, certainty and doubt. To truly meet someone is to meet all of it at once.</p>
+      <p>We loved the same things and imagined the future differently. Dostoevsky would not have found that strange; he believed a human being is <button class="ann" data-a="1">a mystery<sup>ii</sup></button>, never a formula.</p>
+      <p><button class="ann" data-a="2">Freedom<sup>iii</sup></button> is the hardest gift. You used yours to choose your own road, and to respect that choice is also a form of love.</p>
+      <p class="qt">“Fathers and teachers, I ponder ‘What is hell?’ I maintain that it is the suffering of being unable to love.”<small>The Brothers Karamazov (1880), tr. Constance Garnett</small></p>
+      <p>Whatever else happened, there was love, and so there was no hell in it. Memory does not hold on; it <button class="ann" data-a="3">keeps<sup>iv</sup></button>. What was real stays real, even when it ends.</p>
+    </article>
+    <aside class="margin">
+      <p class="lab">Scene 05 · Marginalia</p>
+      <div class="mn" id="mn" aria-live="polite"></div>
+    </aside>
+  </div></div>
+</section>
+
+<!-- 06 COSMOS -->
+<style>
+.cz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;width:100%;align-items:center}
+#czc{width:100%;aspect-ratio:1;max-height:66svh;display:block;margin:0 auto}
+.cz h2{font-size:clamp(40px,5.4vw,72px)}
+.cz h2 em{color:var(--gold);font-family:"Playfair Display",serif}
+.czv{font:400 clamp(34px,4vw,52px) "Cormorant Garamond",serif;color:var(--gold);margin-top:22px}
+.czn{font-size:12px;letter-spacing:.14em;color:var(--dus);text-transform:uppercase;margin-top:4px}
+.czt{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;color:var(--ivo);min-height:4.6em;margin:14px 0 18px}
+.czbar{display:flex;gap:4px;margin-bottom:16px}
+.czbar button{flex:1;height:30px;border:0;background:none;padding:0;position:relative}
+.czbar button::after{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--cos)}
+.czbar button.cur::after{background:var(--gold)}
+.czc2{display:flex;gap:10px}
+@media(max-width:860px){.cz{grid-template-columns:1fr;gap:6px}#czc{max-height:36svh;max-width:36svh}.czt{font-size:18px;min-height:5.4em}}
+</style>
+<section class="scene" id="cosmos" data-t="The Cosmos" data-d="From the distance between us to the edge of the observable universe." data-m="galaxy">
+  <div class="inner"><div class="cz">
+    <canvas id="czc" aria-label="Cosmic scale visualisation"></canvas>
+    <div>
+      <p class="lab">Scene 06 · A sense of scale</p>
+      <h2>The <em>cosmos</em></h2>
+      <div class="czv" id="czv"></div><div class="czn" id="czn"></div>
+      <p class="czt" id="czt" aria-live="polite"></p>
+      <div class="czbar" id="czbar"></div>
+      <div class="czc2"><button class="ghost" id="czout" aria-label="Closer scale">− Closer</button><button class="ghost" id="czin" aria-label="Further scale">Further +</button></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 07 ARCHIVE -->
+<style>
+#archive .inner{flex-direction:column;align-items:stretch;justify-content:center}
+.arh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.arh h2{font-size:clamp(40px,5.4vw,72px)}
+.arh h2 em{color:var(--gold);font-family:"Playfair Display",serif}
+.arh p{max-width:26em;margin:0}
+.gal{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;scrollbar-width:thin;scrollbar-color:var(--cos) transparent}
+.ex{flex:0 0 min(300px,74vw);scroll-snap-align:start;background:none;border:0;padding:0;text-align:start}
+.fr{background:var(--obs);border:10px solid #1d2c44;outline:1px solid var(--gold);outline-offset:-4px;aspect-ratio:4/5;display:block;overflow:hidden;transition:transform .5s}
+.ex:hover .fr{transform:translateY(-6px)}
+.fr svg{width:100%;height:100%;display:block}
+.pl{margin-top:14px;border-top:1px solid var(--cos);padding-top:10px}
+.pl small{font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.pl b{display:block;font:400 24px "Cormorant Garamond",serif;color:var(--ivo)}
+.pl span{font-size:14px;color:var(--dus)}
+.arnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.arnav small{color:var(--dus);font-size:12px}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(11,17,32,.94);display:none;align-items:center;justify-content:center;padding:24px}
+.lb.open{display:flex;overflow-y:auto}
+.lbi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:34px;max-width:1000px;width:100%;align-items:center}
+.lbi .fr{max-height:76svh;margin:0 auto;width:100%}
+.lbi h3{font-size:40px}
+.lbi p{font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.5;color:var(--ivo)}
+.lbx{position:absolute;top:16px;right:16px;width:48px;height:48px;background:none;border:1px solid var(--cos);font-size:20px}
+.lbn{display:flex;gap:10px;margin-top:16px}
+.tracks{margin-top:22px;border-top:1px solid var(--cos)}
+.trk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--cos)}
+.vin{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--gold) 0 22%,#0B1120 23% 30%,#171A20 31%);box-shadow:inset 0 0 0 1px var(--cos);animation:spin 4s linear infinite}
+.trk b{display:block;font:400 21px "Cormorant Garamond",serif;color:var(--ivo);line-height:1.2}
+.trk small{font-size:12px;color:var(--dus)}
+.trk .lk{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.trk a{font-size:13px;color:var(--ivo);border:1px solid var(--gold);padding:6px 12px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.trk a:hover{background:var(--gold);color:var(--mid)}
+.lbi .tnote{font:12px 'DM Sans',sans-serif;color:var(--dus);margin-top:10px}
+@media(max-width:760px){.lb.open{align-items:flex-start;padding-top:70px}.lbi{grid-template-columns:1fr;gap:16px}.lbi .fr{max-height:46svh;width:auto;aspect-ratio:4/5}.lbi h3{font-size:30px}.lbi p{font-size:18px}}
+</style>
+<section class="scene" id="archive" data-t="The Archive" data-d="A small museum of moments, kept with care." data-m="frame">
+  <div class="inner">
+    <div class="arh"><div><p class="lab">Scene 07 · Musée intime</p><h2>The <em>archive</em></h2></div><p>A private museum of moments. Select an exhibit to view it up close.</p></div>
+    <div class="gal noswipe" id="gal"></div>
+    <div class="arnav"><small>Exhibits rendered as illustrations.</small><div style="display:flex;gap:10px"><button class="ghost" id="gprev" aria-label="Previous exhibit">←</button><button class="ghost" id="gnext" aria-label="Next exhibit">→</button></div></div>
+  </div>
+</section>
+
+<!-- 08 LETTER -->
+<style>
+#letter .inner{flex-direction:column;justify-content:center;text-align:center}
+#letter h2{font-size:clamp(38px,5vw,66px)}
+#letter h2 em{color:var(--gold);font-family:"Playfair Display",serif}
+.env{position:relative;width:min(520px,90vw);aspect-ratio:1.55;margin:36px auto 0;perspective:1200px;background:none;border:0;padding:0}
+.env .bk{position:absolute;inset:0;background:var(--obs);border:1px solid var(--cos)}
+.env .fl{position:absolute;left:0;right:0;top:0;height:60%;background:#1a2d49;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s cubic-bezier(.4,0,.2,1);z-index:2;border-top:1px solid var(--cos)}
+.env .seal{position:absolute;left:50%;top:60%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8c799,var(--gold) 45%,#7d6c45);display:grid;place-items:center;color:var(--mid);font:34px "Pinyon Script",cursive;z-index:3;transition:transform .6s,opacity .6s;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.env .cue{position:absolute;bottom:14px;left:0;right:0;font-size:12px;letter-spacing:.14em;color:var(--dus);z-index:3;text-transform:uppercase}
+.env.op .seal{transform:scale(1.5);opacity:0}.env.op .fl{transform:rotateX(180deg)}.env.op .cue{opacity:0}
+.paper{width:min(720px,100%);margin:0 auto;text-align:start;background:var(--ivo);color:#2a2620;padding:clamp(28px,5vw,60px);box-shadow:0 30px 90px rgba(0,0,0,.55);display:none}
+.paper.show{display:block;animation:rise 1.4s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+.paper p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.65;margin:0 0 1em}
+.paper .hd{font:12px "DM Sans",sans-serif;letter-spacing:.16em;color:#8a7648;margin-bottom:24px}
+.paper .f{font-style:italic;color:#7d6c45}
+.paper .ph{font-family:"Playfair Display",serif;font-style:italic;font-size:19px;border-top:1px solid #d6ccb5;border-bottom:1px solid #d6ccb5;padding:18px 0;margin:26px 0}
+.paper .sig{font:38px "Pinyon Script",cursive;color:#7d6c45;line-height:1.2;margin:0}
+</style>
+<section class="scene" id="letter" data-t="Une Lettre pour J" data-d="A sealed letter, waiting to be opened." data-m="seal">
+  <div class="inner">
+    <p class="lab">Scene 08 · Lettre scellée</p>
+    <h2>Une lettre <em>pour J</em></h2>
+    <button class="env" id="env" aria-label="Break the seal and open the letter"><span class="bk"></span><span class="fl"></span><span class="seal">J</span><span class="cue">Break the seal</span></button>
+    <article class="paper" id="paper">
+      <p class="hd">INDONESIA · 12 DECEMBER 2026</p>
+      <p>Cher J,</p>
+      <p>Happy birthday. <span class="f">Joyeux anniversaire.</span> Today the universe is one year older with you in it, and I wanted to mark the day with something more lasting than a message that disappears in a chat.</p>
+      <p>When we met in late August 2024, through a little bot on Telegram, I didn't know how much one conversation could hold. We found each other in the strangest corner of the internet, and then found everything we shared: code and technology, anime, loud nights with My Chemical Romance and Avenged Sevenfold, quiet ones with classical music, and conversations about science, philosophy and the future that I still think about.</p>
+      <p>We were also different, and sometimes it hurt. We argued, we drifted, we came back. For a while, I truly imagined a future with you. You were, in many ways, a first for me — and firsts are never forgotten.</p>
+      <p>Our paths moved apart, and you chose to move forward. I respect that completely. This letter does not ask for anything, and it does not need an answer. It is only a thank you — for the conversations, for the laughter, for the person you were with me, and for the person you are becoming.</p>
+      <p class="ph">Some encounters do not last forever. Some dreams do not become reality. But the fact that something ends does not mean it was never meaningful.</p>
+      <p>I hope this new year of your life is gentle with you. I hope you find work that excites you, music that moves you, and people who understand the whole universe of you. <span class="f">Je te souhaite tout le bonheur du monde.</span></p>
+      <p>With gratitude, always,</p>
+      <p class="sig">from a little corner of Indonesia</p>
+    </article>
+  </div>
+</section>
+
+<!-- 09 BEYOND -->
+<style>
+#beyond .inner{flex-direction:column;justify-content:center;text-align:center}
+#beyond h2{font-size:clamp(48px,9vw,120px)}
+#beyond h2 em{display:block;color:var(--gold);font-family:"Playfair Display",serif;font-size:.42em;margin-top:.35em}
+.bph{font-family:"Cormorant Garamond",serif;font-size:clamp(20px,2.4vw,27px);line-height:1.55;color:var(--ivo);max-width:30em;margin:32px auto 0}
+.langs{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:30px;font:20px "Cormorant Garamond",serif}
+.bb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.bmsg{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold);min-height:1.6em;margin-top:18px}
+</style>
+<section class="scene" id="beyond" data-t="Beyond the Universe" data-d="A quiet ending, and a birthday wish." data-m="star">
+  <div class="inner">
+    <p class="lab">Scene 09 · Au-delà</p>
+    <h2>Bon anniversaire, <em>J</em></h2>
+    <p class="bph">Gratitude without expectation. Affection without possession. Nostalgia without resentment. Thank you for being, for a while, part of my universe — and may yours keep expanding, beautifully.</p>
+    <div class="langs"><span>Happy birthday</span><span>Joyeux anniversaire</span><span lang="ar">عيد ميلاد سعيد</span><span lang="id">Selamat ulang tahun</span></div>
+    <div class="bb"><button class="ghost" id="shoot">Make a wish on a shooting star ✦</button><button class="ghost" data-map style="border-color:var(--cos)">Explore the universe</button></div>
+    <div class="bmsg" id="bmsg" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- MAP -->
+<style>
+#map{position:fixed;inset:0;z-index:20;background:rgba(11,17,32,.92);backdrop-filter:blur(6px);display:none;overflow-y:auto;padding:28px clamp(16px,4vw,48px)}
+#map.open{display:block}
+.mh{display:flex;justify-content:space-between;align-items:start;gap:20px;max-width:1240px;margin:0 auto}
+.mh h2{font-size:clamp(30px,4vw,48px);letter-spacing:.08em}
+.mh p{margin:6px 0 0;color:var(--dus);font-size:14px}
+.mx{width:48px;height:48px;background:none;border:1px solid var(--cos);font-size:20px;flex:none}
+.mwrap{max-width:1240px;margin:10px auto 0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:30px;align-items:center}
+#msvg{width:100%;display:block}
+#msvg .orb{fill:none;stroke:var(--cos);stroke-width:.8}
+#msvg .con{stroke:var(--gold);stroke-width:.6;opacity:.45;stroke-dasharray:3 5}
+#msvg .loc{cursor:pointer}
+#msvg .loc .hit{fill:transparent}
+#msvg .loc text{font:16px "Cormorant Garamond",serif;fill:var(--sil)}
+#msvg .loc text.num{font:10px "DM Sans",sans-serif;fill:var(--dus);letter-spacing:.1em}
+#msvg .loc.v .mk2{fill:var(--gold);stroke:var(--gold)}
+#msvg .loc .mk2{fill:none;stroke:var(--sil);stroke-width:1.2}
+#msvg .loc.cur text{fill:var(--gold)}
+#msvg .loc:hover .mk2,#msvg .loc:focus .mk2{stroke:var(--ivo)}
+.mi{border-left:1px solid var(--cos);padding-left:24px;min-height:200px}
+.mi h3{font-size:34px;margin:8px 0}
+.mi p{font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--ivo)}
+.mi .st{font-size:12px;letter-spacing:.12em;color:var(--dus);text-transform:uppercase}
+.mlist{display:none;list-style:none;margin:16px 0 0;padding:0}
+.mlist button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--cos);padding:12px 2px;min-height:60px}
+.mlist svg{width:28px;height:28px}
+.mlist b{display:block;font:400 21px "Cormorant Garamond",serif;color:var(--ivo)}
+.mlist span{font-size:13px;color:var(--dus);line-height:1.4;display:block}
+.mlist em{font-style:normal;font-size:11px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.mlist .cur b{color:var(--gold)}
+.mfoot{max-width:1240px;margin:16px auto 0;font-size:13px;color:var(--dus)}
+@media(max-width:860px){.mwrap{display:none}.mlist{display:block}}
+</style>
+<div id="map" role="dialog" aria-modal="true" aria-label="Explore the universe">
+  <div class="mh"><div><h2>EXPLORE THE UNIVERSE</h2><p>Nine locations. Select one to travel there.</p></div><button class="mx" id="mclose" aria-label="Close map">✕</button></div>
+  <div class="mwrap"><svg id="msvg" viewBox="0 0 900 560" aria-label="Map of nine scenes"></svg><div class="mi" id="mi"></div></div>
+  <ul class="mlist" id="mlist"></ul>
+  <p class="mfoot" id="mfoot"></p>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Exhibit">
+  <button class="lbx" id="lbx" aria-label="Close">✕</button>
+  <div class="lbi" id="lbi"></div>
+</div>
+
+<!-- NAV -->
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;height:var(--nav);z-index:15;display:flex;align-items:center;gap:14px;padding:0 clamp(12px,3vw,28px);border-top:1px solid rgba(37,59,88,.7);background:rgba(11,17,32,.82);backdrop-filter:blur(8px)}
+.cur-t{display:flex;align-items:baseline;gap:12px;flex:none;max-width:42%}
+.cur-t b{white-space:nowrap;font:400 22px "Cormorant Garamond",serif;color:var(--gold)}
+.cur-t span{font:400 19px "Cormorant Garamond",serif;color:var(--ivo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.segs{flex:1;display:flex;gap:4px}
+.segs button{flex:1;height:44px;background:none;border:0;padding:0;position:relative}
+.segs button::after{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--cos);transition:background .4s}
+.segs button.v::after{background:rgba(185,164,119,.4)}
+.segs button.cur::after{background:var(--gold)}
+.ctl{display:flex;gap:6px;flex:none}
+.ctl button{width:44px;height:44px;background:none;border:1px solid var(--cos);color:var(--sil);display:grid;place-items:center;font-size:16px}
+.ctl button:hover{border-color:var(--gold);color:var(--ivo)}
+.ctl button:disabled{opacity:.3;cursor:default}
+.ctl .on{color:var(--gold);border-color:var(--gold)}
+@media(max-width:700px){.segs{display:none}.cur-t{flex:1;max-width:none;gap:8px}.cur-t b{font-size:16px}.cur-t span{font-size:16px}.ctl{gap:4px}.ctl button{width:40px}}
+</style>
+<nav class="bar" aria-label="Scene navigation">
+  <div class="cur-t"><b id="cnum">01 / 09</b><span id="ctit">The Universe</span></div>
+  <div class="segs" id="segs"></div>
+  <div class="ctl">
+    <button id="aud" aria-label="Turn ambient sound on" title="Ambient sound">♪</button>
+    <button data-map aria-label="Open universe map" title="Universe map">✦</button>
+    <button id="prev" aria-label="Previous scene">←</button>
+    <button id="next" aria-label="Next scene">→</button>
+  </div>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=()=>innerWidth<760;
+
+/* ================= SKY ================= */
+const cv=$('sky'),ctx=cv.getContext('2d');let W=0,H=0,stars=[],warp=0,shooters=[],mx=0,my=0;
+function mk(){return{x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()*.9+.1,p:Math.random()*6.3,c:Math.random()<.12?'185,164,119':(Math.random()<.5?'241,237,228':'184,194,209')}}
+function resize(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+ const n=Math.round(Math.min(mobile()?260:650,W*H/(mobile()?2600:2000)));stars=Array.from({length:n},mk)}
+const skyRO=new ResizeObserver(resize);skyRO.observe(cv);
+addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;const t=$('utitle');if(t&&!reduce)t.style.transform=`translate(${mx*-14}px,${my*-10}px)`},{passive:true});
+let last=performance.now();
+function sky(t){
+ const dt=Math.min(50,t-last)/16.7;last=t;ctx.clearRect(0,0,W,H);
+ const cx=W/2,cy=H/2;
+ for(const s of stars){
+  if(warp>0){const f=1+.035*warp*s.z*dt;s.x*=f;s.y*=f;if(Math.abs(s.x)>1.25||Math.abs(s.y)>1.25)Object.assign(s,mk(),{x:(Math.random()-.5)*.25,y:(Math.random()-.5)*.25})}
+  else if(!reduce){s.x+=.00003*s.z*dt;if(s.x>1.05)s.x=-1.05}
+  const px=cx+s.x*cx*1.05-mx*30*s.z,py=cy+s.y*cy*1.05-my*30*s.z;
+  const a=(reduce?.8:.55+.45*Math.sin(t*.0012*s.z+s.p))*(.3+s.z*.7),r=s.z*1.25;
+  ctx.fillStyle=ctx.strokeStyle=`rgba(${s.c},${a.toFixed(3)})`;
+  if(warp>.4){ctx.lineWidth=r;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px-s.x*warp*16*s.z,py-s.y*warp*16*s.z);ctx.stroke()}
+  else{ctx.beginPath();ctx.arc(px,py,r,0,6.3);ctx.fill()}
+ }
+ if(warp>0)warp=Math.max(0,warp-.03*dt);
+ shooters=shooters.filter(s=>s.l>0);
+ for(const s of shooters){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=.011*dt;
+  const g=ctx.createLinearGradient(s.x,s.y,s.x-s.vx*16,s.y-s.vy*16);g.addColorStop(0,`rgba(241,237,228,${Math.max(0,s.l)})`);g.addColorStop(1,'rgba(185,164,119,0)');
+  ctx.strokeStyle=g;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x-s.vx*16,s.y-s.vy*16);ctx.stroke()}
+ requestAnimationFrame(sky);
+}
+requestAnimationFrame(sky);
+
+/* ================= SCENE MANAGER ================= */
+const scenes=[...document.querySelectorAll('.scene')],ids=scenes.map(s=>s.id),N=scenes.length;
+let cur=-1,busy=false;const visited=new Set();
+try{JSON.parse(localStorage.getItem('jade-visited')||'[]').forEach(v=>ids.includes(v)&&visited.add(v))}catch(e){}
+$('segs').innerHTML=scenes.map((s,i)=>`<button aria-label="Scene ${i+1}: ${s.dataset.t}" title="${s.dataset.t}"></button>`).join('');
+const segs=[...$('segs').children];segs.forEach((b,i)=>b.onclick=()=>go(i));
+const hooks={};
+function go(i,fromHash){
+ if(typeof i==='string')i=ids.indexOf(i);
+ if(i<0||i>=N||i===cur||busy)return;
+ const prev=cur>=0?scenes[cur]:null,next=scenes[i],dir=i>cur?1:-1;cur=i;
+ visited.add(ids[i]);try{localStorage.setItem('jade-visited',JSON.stringify([...visited]))}catch(e){}
+ next.classList.add('act');next.scrollTop=0;
+ if(!fromHash&&location.hash!=='#'+ids[i])location.hash=ids[i];
+ updateUI();closeMap();
+ if(hooks[ids[i]])hooks[ids[i]]();
+ if(reduce||!prev){if(prev)prev.classList.remove('act');return}
+ busy=true;warp=1.8;
+ prev.animate([{opacity:1,transform:'scale(1)',filter:'blur(0)'},{opacity:0,transform:`scale(${dir>0?1.08:.92})`,filter:'blur(6px)'}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>prev.classList.remove('act');
+ next.animate([{opacity:0,transform:`scale(${dir>0?.92:1.08})`,filter:'blur(6px)'},{opacity:1,transform:'scale(1)',filter:'blur(0)'}],{duration:900,delay:250,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>busy=false;
+}
+function updateUI(){
+ $('cnum').textContent=String(cur+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+ $('ctit').textContent=scenes[cur].dataset.t;
+ segs.forEach((b,k)=>{b.classList.toggle('cur',k===cur);b.classList.toggle('v',visited.has(ids[k]))});
+ $('prev').disabled=cur===0;$('next').disabled=cur===N-1;
+ document.title=scenes[cur].dataset.t+' · A Little Universe Called J';
+}
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+document.querySelectorAll('[data-go=next]').forEach(b=>b.onclick=()=>go(cur+1));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(ids.includes(h))go(h,true)});
+addEventListener('keydown',e=>{
+ if(e.target.matches('input,textarea'))return;
+ if($('lb').classList.contains('open')){if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')lbStep(1);if(e.key==='ArrowLeft')lbStep(-1);return}
+ if($('map').classList.contains('open')){if(e.key==='Escape')closeMap();return}
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+let tx=0,ty=0,tok=false;
+addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tok=!e.target.closest('input,.noswipe,#map,.lb,svg.inter')},{passive:true});
+addEventListener('touchend',e=>{if(!tok)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(cur+(dx<0?1:-1))},{passive:true});
+
+/* ================= MAP ================= */
+const marks={
+ sun:'<circle cx="0" cy="0" r="7" class="mk2"/><circle cx="0" cy="0" r="12" fill="none" stroke="#B9A477" stroke-width=".6"/>',
+ globe:'<circle r="8" class="mk2"/><ellipse rx="3.5" ry="8" fill="none" stroke="#B8C2D1" stroke-width=".7"/><line x1="-8" x2="8" stroke="#B8C2D1" stroke-width=".7"/>',
+ cross:'<circle cx="-3" r="6" class="mk2"/><circle cx="3" r="6" fill="none" stroke="#B8C2D1" stroke-width="1.2"/>',
+ wave:'<rect x="-8" y="-8" width="16" height="16" class="mk2" transform="rotate(45)"/>',
+ book:'<rect x="-7" y="-9" width="14" height="18" class="mk2"/>',
+ galaxy:'<ellipse rx="10" ry="4" class="mk2" transform="rotate(-25)"/><circle r="2.5" fill="#F1EDE4"/>',
+ frame:'<rect x="-8" y="-8" width="16" height="16" class="mk2"/><rect x="-4" y="-4" width="8" height="8" fill="none" stroke="#B8C2D1" stroke-width=".7"/>',
+ seal:'<circle r="8" class="mk2"/><text x="0" y="4" text-anchor="middle" font-size="11" fill="#0B1120" style="font-family:Pinyon Script">J</text>',
+ star:'<path d="M0-10 2.6-2.6 10 0 2.6 2.6 0 10-2.6 2.6-10 0-2.6-2.6z" class="mk2"/>'
+};
+const mpos=[[450,280],[600,190],[700,330],[540,440],[330,450],[210,320],[260,160],[420,90],[780,90]];
+function renderMap(){
+ $('msvg').innerHTML=
+  [120,210,300,390].map((r,i)=>`<ellipse class="orb" cx="450" cy="280" rx="${r*1.05}" ry="${r*.62}"/>`).join('')+
+  mpos.slice(1).map((p,i)=>`<line class="con" x1="${mpos[i][0]}" y1="${mpos[i][1]}" x2="${p[0]}" y2="${p[1]}"/>`).join('')+
+  scenes.map((s,i)=>{const [x,y]=mpos[i],v=visited.has(s.id),r=x>620;return `<g class="loc${v?' v':''}${i===cur?' cur':''}" tabindex="0" role="button" data-i="${i}" aria-label="Scene ${i+1}, ${s.dataset.t}, ${v?'visited':'not visited'}" transform="translate(${x} ${y})">
+   <circle class="hit" r="30"/>${marks[s.dataset.m]}
+   <text class="num" x="${r?-20:20}" y="-8" text-anchor="${r?'end':'start'}">${String(i+1).padStart(2,'0')} · ${v?'VISITED':'UNVISITED'}</text>
+   <text x="${r?-20:20}" y="12" text-anchor="${r?'end':'start'}">${s.dataset.t}</text></g>`}).join('');
+ [...$('msvg').querySelectorAll('.loc')].forEach(g=>{const i=+g.dataset.i;
+  g.onclick=()=>go(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}};
+  g.onmouseenter=g.onfocus=()=>info(i)});
+ $('mlist').innerHTML=scenes.map((s,i)=>`<li><button data-i="${i}" class="${i===cur?'cur':''}"><svg viewBox="-14 -14 28 28" aria-hidden="true"><g class="${visited.has(s.id)?'v':''}">${marks[s.dataset.m].replace(/class="mk2"/g,`fill="${visited.has(s.id)?'#B9A477':'none'}" stroke="${visited.has(s.id)?'#B9A477':'#B8C2D1'}" stroke-width="1.2"`)}</g></svg><div><b>${String(i+1).padStart(2,'0')} · ${s.dataset.t}</b><span>${s.dataset.d}</span></div><em>${visited.has(s.id)?'Visited':''}</em></button></li>`).join('');
+ [...$('mlist').querySelectorAll('button')].forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ $('mfoot').textContent=`${visited.size} of ${N} locations visited.`;
+ info(Math.max(0,cur));
+}
+function info(i){const s=scenes[i];$('mi').innerHTML=`<div class="st">Location ${String(i+1).padStart(2,'0')} · ${visited.has(s.id)?'Visited':'Unvisited'}</div><h3>${s.dataset.t}</h3><p>${s.dataset.d}</p><button class="ghost" id="mgo">Travel here →</button>`;$('mgo').onclick=()=>go(i)}
+function openMap(){renderMap();$('map').classList.add('open');$('mclose').focus()}
+function closeMap(){$('map').classList.remove('open')}
+document.querySelectorAll('[data-map]').forEach(b=>b.onclick=openMap);
+$('mclose').onclick=closeMap;
+
+/* ================= AUDIO (generated ambient pad) ================= */
+let ac=null,master=null;
+$('aud').onclick=()=>{
+ try{
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;
+   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(master);master.connect(ac.destination);
+   [110,164.81,220,277.18,329.63].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
+    o.type=i%2?'sine':'triangle';o.frequency.value=f;o.detune.value=(i-2)*4;g.gain.value=.05;
+    l.frequency.value=.05+i*.03;lg.gain.value=.04;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()});}
+  const on=!$('aud').classList.contains('on');
+  if(on)ac.resume();
+  master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(on?.5:0,ac.currentTime,.8);
+  $('aud').classList.toggle('on',on);$('aud').setAttribute('aria-label',on?'Turn ambient sound off':'Turn ambient sound on');
+ }catch(e){}
+};
+
+/* ================= 02 TWO WORLDS ================= */
+const places=[
+ {n:'Indonesia',la:-6.2,lo:106.8,tz:'UTC+7 · WIB',t:'Indonesia. An archipelago of more than seventeen thousand islands, and the place where this little universe was written.'},
+ {n:'France',la:48.86,lo:2.35,tz:'UTC+1 · CET',t:'France. One half of a home: its language, its literature, the quiet elegance of a phrase said in French.'},
+ {n:'Algeria',la:36.75,lo:3.06,tz:'UTC+1 · CET',t:'Algeria. The other half: across the Mediterranean, warm light, and roots that run deep.'}
+];
+const P=(la,lo)=>[(lo+180)/360*800,(90-la)/180*400];
+function gc(a,b,n=60){const r=Math.PI/180,[l1,o1,l2,o2]=[a.la*r,a.lo*r,b.la*r,b.lo*r];
+ const v1=[Math.cos(l1)*Math.cos(o1),Math.cos(l1)*Math.sin(o1),Math.sin(l1)],v2=[Math.cos(l2)*Math.cos(o2),Math.cos(l2)*Math.sin(o2),Math.sin(l2)];
+ const d=Math.acos(v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]),pts=[];
+ for(let i=0;i<=n;i++){const f=i/n,A=Math.sin((1-f)*d)/Math.sin(d),B=Math.sin(f*d)/Math.sin(d);const x=A*v1[0]+B*v2[0],y=A*v1[1]+B*v2[1],z=A*v1[2]+B*v2[2];pts.push(P(Math.atan2(z,Math.hypot(x,y))/r,Math.atan2(y,x)/r))}
+ return {d:'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L'),km:d*6371}}
+const arcF=gc(places[0],places[1]),arcA=gc(places[0],places[2]);
+let g='<g class="grat">';
+for(let lo=-180;lo<=180;lo+=30){const x=P(0,lo)[0];g+=`<line x1="${x}" y1="0" x2="${x}" y2="400"/>`}
+for(let la=-60;la<=60;la+=30){const y=P(la,0)[1];g+=`<line x1="0" y1="${y}" x2="800" y2="${y}" class="${la===0?'eq':''}"/><text x="4" y="${y-4}">${la===0?'0°':(Math.abs(la)+'°'+(la>0?'N':'S'))}</text>`}
+g+='</g>';
+$('wmap').innerHTML=g+`<path class="arc" d="${arcF.d}"/><path class="arc" d="${arcA.d}" opacity=".6"/>
+ <circle r="3" fill="#F1EDE4"><animateMotion dur="5s" repeatCount="indefinite" path="${arcF.d}"/></circle>`+
+ places.map((p,i)=>{const [x,y]=P(p.la,p.lo),off=i===1?-14:(i===2?18:-14),anchor=i===0?'middle':'end';return `<g class="mk" tabindex="0" role="button" data-i="${i}" aria-label="${p.n}"><circle class="h" cx="${x}" cy="${y}" r="6"/><circle class="p" cx="${x}" cy="${y}" r="4"/><circle cx="${x}" cy="${y}" r="18" fill="transparent"/><text class="n" x="${i===0?x:x-10}" y="${y+off}" text-anchor="${anchor}">${p.n}</text></g>`}).join('');
+$('dist').textContent='≈ '+(Math.round(arcF.km/100)*100).toLocaleString('en')+' km';
+$('ltime').textContent=(arcF.km/299792.458).toFixed(3)+' s';
+const mks=[...$('wmap').querySelectorAll('.mk')];
+function selP(i){mks.forEach((m,k)=>m.classList.toggle('sel',k===i));const p=places[i];$('mnote').innerHTML=`${p.t}<br><span style="font:12px DM Sans;color:#788CA8;font-style:normal;letter-spacing:.08em">${Math.abs(p.la).toFixed(2)}°${p.la<0?'S':'N'} · ${p.lo.toFixed(2)}°E · ${p.tz}</span>`}
+mks.forEach(m=>{m.onclick=()=>selP(+m.dataset.i);m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selP(+m.dataset.i)}}});selP(0);
+function clock(){const h=+$('hr').value,f=(h-6+24)%24,fmt=x=>String(x).padStart(2,'0')+':00';
+ $('clk').textContent=`${fmt(h)} in Indonesia — ${fmt(f)} in France & Algeria`}
+$('hr').oninput=clock;clock();
+if(reduce)$('wmap').pauseAnimations();
+
+/* ================= 03 INTERSECTION ================= */
+const cA=[230,300],cB=[370,300],R=180,tA=Math.atan2(134-300,300-230),tB=Math.atan2(134-300,300-370),span=1.1;
+const caps=[
+ [-100,-35,'Before','Two trajectories, each moving by its own laws, unaware that the other exists.'],
+ [-35,-6,'Approaching','Different continents, different languages. The distance closes, slowly.'],
+ [-6,6,'Late August 2024 · Leo bot','Contact. A random match on a little Telegram bot, and a first hello.'],
+ [6,55,'After','The orbits continue — but neither is quite the same. Conversations, music, silences, returns.'],
+ [55,101,'Now','Paths can part and still have crossed. The crossing remains, a fixed point in time.']
+];
+function ix(v){const s=v/100,a=tA+s*span,b=tB-s*span;
+ const pA=[cA[0]+R*Math.cos(a),cA[1]+R*Math.sin(a)],pB=[cB[0]+R*Math.cos(b),cB[1]+R*Math.sin(b)];
+ $('bA').setAttribute('cx',pA[0]);$('bA').setAttribute('cy',pA[1]);$('bB').setAttribute('cx',pB[0]);$('bB').setAttribute('cy',pB[1]);
+ $('lA').setAttribute('x',pA[0]-34);$('lA').setAttribute('y',pA[1]+30);$('lB').setAttribute('x',pB[0]+8);$('lB').setAttribute('y',pB[1]+30);
+ const arc=(c,t0,t1)=>{let d='';const n=30;for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n;d+=(i?'L':'M')+(c[0]+R*Math.cos(t)).toFixed(1)+' '+(c[1]+R*Math.sin(t)).toFixed(1)}return d};
+ $('trA').setAttribute('d',arc(cA,tA-span,a));$('trB').setAttribute('d',arc(cB,tB+span,b));
+ const near=Math.max(0,1-Math.abs(v)/10);$('flash').setAttribute('opacity',(near*.35).toFixed(2));
+ const c=caps.find(c=>v>=c[0]&&v<c[1])||caps[4];$('ixcap').innerHTML=`<small>${c[2]}</small>${c[3]}`;
+}
+$('ixr').oninput=e=>{stopIx();ix(+e.target.value)};ix(-100);
+let ixT=0;function stopIx(){clearInterval(ixT);ixT=0;$('ixplay').textContent='Play'}
+$('ixplay').onclick=()=>{if(ixT){stopIx();return}let v=+$('ixr').value;if(v>=100)v=-100;$('ixplay').textContent='Pause';
+ ixT=setInterval(()=>{v+=Math.abs(v)<12?0.35:1.2;if(v>=100){v=100;stopIx()}$('ixr').value=v;ix(v)},30)};
+hooks.intersection=()=>{if(+$('ixr').value===-100&&!reduce)setTimeout(()=>{if(!ixT&&+$('ixr').value===-100)$('ixplay').click()},1100)};
+
+/* ================= 04 FREQUENCIES ================= */
+const fr=[
+ {n:'Technology',x:120,y:110,hz:'1 kHz · square',k:'sq',t:'Two minds fluent in code. Debugging, building, wondering how things work — the first language we shared, before music or anything else.'},
+ {n:'Anime',x:330,y:70,hz:'523 Hz · bright',k:'bright',t:'Episodes, theories and endless recommendations: hand-drawn stories that somehow said what we couldn\'t.'},
+ {n:'My Chemical Romance',x:520,y:170,hz:'82 Hz · distortion',k:'dist',t:'Loud, theatrical, honest. Music we could both scream along to, from opposite ends of the world.'},
+ {n:'Avenged Sevenfold',x:450,y:390,hz:'110 Hz · overdrive',k:'heavy',t:'Fast solos and heavy riffs: proof that the same guitar line can land in two hearts, eleven thousand kilometres apart.'},
+ {n:'Classical music',x:110,y:290,hz:'440 Hz · pure tone',k:'sine',t:'And then the opposite: the calm of classical music on quieter nights. The same two people, at a different volume.'}
+];
+const fl=[[0,1],[1,2],[2,3],[3,4],[4,0],[1,3]];
+$('fsvg').innerHTML=fl.map(([a,b])=>`<line x1="${fr[a].x}" y1="${fr[a].y}" x2="${fr[b].x}" y2="${fr[b].y}"/>`).join('')+
+ fr.map((f,i)=>{const r=f.x>400;return `<g class="nd" tabindex="0" role="button" data-i="${i}" aria-label="${f.n}"><circle cx="${f.x}" cy="${f.y}" r="30" fill="transparent"/><circle class="o" cx="${f.x}" cy="${f.y}" r="14"/><circle cx="${f.x}" cy="${f.y}" r="5" fill="#F1EDE4"/><text x="${r?f.x-24:f.x+24}" y="${f.y+6}" text-anchor="${r?'end':'start'}">${f.n}</text></g>`}).join('');
+const nds=[...$('fsvg').querySelectorAll('.nd')];let fsel=0,ph=0;
+function pickF(i){fsel=i;nds.forEach((n,k)=>n.classList.toggle('sel',k===i));const f=fr[i];
+ $('wname').textContent=f.n;$('whz').textContent=f.hz;$('fdesc').innerHTML=`<h3>${f.n}</h3><p>${f.t}</p>`}
+nds.forEach(n=>{n.onclick=()=>pickF(+n.dataset.i);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickF(+n.dataset.i)}}});
+function wave(){
+ if(scenes[cur]&&ids[cur]==='frequencies'||ph===0){
+  const k=fr[fsel].k;let d='';
+  for(let x=0;x<=400;x+=2){const t=x/400*6.283+ph;let y;
+   if(k==='sine')y=Math.sin(t*2);
+   else if(k==='sq')y=Math.sign(Math.sin(t*4))*.8;
+   else if(k==='bright')y=.6*Math.sin(t*5)+.3*Math.sin(t*10+1)+.1*Math.sin(t*15);
+   else if(k==='dist')y=Math.tanh(3*Math.sin(t*3)+.6*Math.sin(t*7))*.9;
+   else y=Math.tanh(5*Math.sin(t*6)+Math.sin(t*17))*.9;
+   d+=(x?'L':'M')+x+' '+(60-y*44).toFixed(1)}
+  $('wave').setAttribute('d',d);if(!reduce)ph+=.05}
+ requestAnimationFrame(wave);
+}
+pickF(0);requestAnimationFrame(wave);
+
+/* ================= 05 HUMAN CONDITION ================= */
+const notes=[
+ ['Contradictions','Dostoevsky\'s characters are never one thing. They are generous and proud, faithful and doubting, all at once — and that is what makes them real.'],
+ ['A mystery','As a young man he wrote to his brother that man is a mystery worth a whole lifetime of unravelling. Some people stay a mystery even after they leave.'],
+ ['Freedom','In his novels, freedom is a burden and a gift: the right to choose, even when the choice hurts someone. Respecting another\'s freedom is the quietest kind of care.'],
+ ['Keeps','To keep is not to cling. A memory can be held gently, like a book on a shelf: not reopened every day, but never thrown away.']
+];
+const anns=[...document.querySelectorAll('.ann')];
+function note(i){anns.forEach((a,k)=>a.classList.toggle('sel',k===i));$('mn').innerHTML=`<h3>${['i','ii','iii','iv'][i]}. ${notes[i][0]}</h3><p>${notes[i][1]}</p><p class="tip">Select the underlined words in the manuscript to read each note.</p>`}
+anns.forEach(a=>a.onclick=()=>note(+a.dataset.a));note(0);
+
+/* ================= 06 COSMOS ================= */
+const cs=[
+ {v:'0.039 s',n:'Indonesia ↔ France · ≈ 11,600 km',t:'Light crosses the distance between us in less than a twentieth of a second. On a cosmic scale, we were never far apart.',d:'earth'},
+ {v:'1.3 s',n:'Earth ↔ Moon · 384,400 km',t:'The Moon we both looked at from different time zones is just over one light-second away.',d:'moon'},
+ {v:'8 min 20 s',n:'Earth ↔ Sun · 1 astronomical unit',t:'The sunlight on your birthday morning left the Sun about eight minutes before it reached you.',d:'sun'},
+ {v:'4.24 ly',n:'Proxima Centauri · nearest star',t:'Our nearest stellar neighbour. Its light, seen tonight, set out more than four years ago.',d:'star'},
+ {v:'Stardust',n:'Stellar evolution',t:'Nebula, star, giant, supernova. Stars forge the elements that make us; we are, quite literally, made of what they leave behind.',d:'neb'},
+ {v:'≈ 100,000 ly',n:'The Milky Way · our galaxy',t:'A spiral of a few hundred billion stars, and somewhere on one of its arms, two people met through a little bot.',d:'gal'},
+ {v:'2.5 million ly',n:'Andromeda · nearest large galaxy',t:'The farthest thing most of us can see with the naked eye. Its light is older than humanity.',d:'and'},
+ {v:'≈ 93 billion ly',n:'The observable universe · diameter',t:'Everything we can ever see. Vast, expanding — and still, one encounter in it mattered.',d:'web'}
+];
+let ci=0,cz=0;const cc=$('czc'),cx2=cc.getContext('2d');let CW=0;
+$('czbar').innerHTML=cs.map((c,i)=>`<button aria-label="${c.n}"></button>`).join('');
+const czb=[...$('czbar').children];czb.forEach((b,i)=>b.onclick=()=>setC(i));
+const czRO=new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);CW=cc.clientWidth;cc.width=CW*d;cc.height=CW*d;cx2.setTransform(d,0,0,d,0,0)});czRO.observe(cc);
+const rnd=Array.from({length:240},(_,i)=>[Math.sin(i*12.9898)*43758.5453%1,Math.sin(i*78.233)*12345.678%1]);
+function setC(i){ci=Math.max(0,Math.min(cs.length-1,i));const c=cs[ci];$('czv').textContent=c.v;$('czn').textContent=c.n;$('czt').textContent=c.t;czb.forEach((b,k)=>b.classList.toggle('cur',k===ci));$('czout').disabled=ci===0;$('czin').disabled=ci===cs.length-1;cz=reduce?1:0}
+$('czin').onclick=()=>setC(ci+1);$('czout').onclick=()=>setC(ci-1);
+function cdraw(t){
+ if(ids[cur]==='cosmos'&&CW){
+  const c=cx2,w=CW,m=w/2,e=1-Math.pow(1-cz,3);cz=Math.min(1,cz+.02);
+  c.clearRect(0,0,w,w);c.save();c.translate(m,m);c.scale(.6+.4*e,.6+.4*e);c.globalAlpha=e;
+  for(let r=1;r<=4;r++){c.strokeStyle='rgba(37,59,88,.8)';c.lineWidth=.8;c.beginPath();c.arc(0,0,w*.12*r,0,6.3);c.stroke()}
+  const d=cs[ci].d,T=t*.001;c.fillStyle='#F1EDE4';
+  const dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.3);c.fill()};
+  if(d==='earth'){dot(0,0,w*.16,'#253B58');c.strokeStyle='#788CA8';c.beginPath();c.arc(0,0,w*.16,0,6.3);c.stroke();
+   const a=[-w*.07,w*.05],b=[w*.08,-w*.06];dot(...a,4,'#F1EDE4');dot(...b,4,'#B9A477');c.strokeStyle='#B9A477';c.setLineDash([4,4]);c.beginPath();c.moveTo(...a);c.quadraticCurveTo(0,-w*.12,...b);c.stroke();c.setLineDash([])}
+  if(d==='moon'){dot(-w*.2,0,w*.07,'#253B58');const mx2=w*.25*Math.cos(T*.4),my2=w*.25*Math.sin(T*.4)*.4;dot(mx2,my2,w*.025,'#B8C2D1');c.strokeStyle='rgba(184,194,209,.4)';c.beginPath();c.ellipse(0,0,w*.25,w*.1,0,0,6.3);c.stroke()}
+  if(d==='sun'){const g=c.createRadialGradient(0,0,0,0,0,w*.22);g.addColorStop(0,'#F1EDE4');g.addColorStop(.3,'#B9A477');g.addColorStop(1,'rgba(185,164,119,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,w*.22,0,6.3);c.fill();const a=T*.3;dot(w*.36*Math.cos(a),w*.36*Math.sin(a),3,'#788CA8')}
+  if(d==='star'){dot(0,0,w*.05,'#ffb8a0');dot(w*.18,-w*.1,w*.015,'#F1EDE4');for(const [x,y] of rnd.slice(0,60))dot(x*w*.45,y*w*.45,.8,'rgba(184,194,209,.6)')}
+  if(d==='neb'){for(let i=0;i<5;i++){const x=(i-2)*w*.17,s=[.03,.05,.08,.04,.012][i],col=['#788CA8','#F1EDE4','#d98a6a','#F1EDE4','#B9A477'][i];
+    if(i===0){c.fillStyle='rgba(120,140,168,.4)';c.beginPath();c.arc(x,0,w*.06,0,6.3);c.fill()}else if(i===3){c.strokeStyle='#B9A477';for(let k=0;k<12;k++){const a=k/12*6.3;c.beginPath();c.moveTo(x,0);c.lineTo(x+Math.cos(a)*w*.06*(1+.2*Math.sin(T*2+k)),Math.sin(a)*w*.06);c.stroke()}}dot(x,0,w*s,col)}
+   c.fillStyle='#788CA8';c.font=`${Math.max(10,w*.025)}px DM Sans`;c.textAlign='center';['nebula','star','giant','supernova','dust'].forEach((l,i)=>c.fillText(l,(i-2)*w*.17,w*.14))}
+  if(d==='gal'||d==='and'){const arms=(ox,oy,sc,rot)=>{for(let i=0;i<220;i++){const [a,b]=rnd[i%240],k=i/220,ang=k*9+(i%2)*3.14+rot+T*.05,r=k*w*.36*sc;dot(ox+Math.cos(ang)*r+a*6,oy+Math.sin(ang)*r*.55+b*6,1.1,`rgba(241,237,228,${.9-k*.6})`)}dot(ox,oy,w*.02*sc,'#F1EDE4')};
+   if(d==='gal')arms(0,0,1,0);else{arms(-w*.2,w*.1,.5,0);arms(w*.2,-w*.12,.7,1)}}
+  if(d==='web'){c.strokeStyle='rgba(185,164,119,.25)';const p=rnd.slice(0,90).map(([a,b])=>[a*w*.45,b*w*.45]);for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const dx=p[i][0]-p[j][0],dy=p[i][1]-p[j][1];if(dx*dx+dy*dy<(w*.09)**2){c.beginPath();c.moveTo(...p[i]);c.lineTo(...p[j]);c.stroke()}}p.forEach(q=>dot(...q,1.3,'#F1EDE4'))}
+  c.restore();
+ }
+ requestAnimationFrame(cdraw);
+}
+setC(0);requestAnimationFrame(cdraw);
+
+/* ================= 07 ARCHIVE ================= */
+const art=(k)=>({
+ chat:`<rect width="400" height="500" fill="#14243B"/><g font-family="DM Sans" font-size="15"><rect x="40" y="120" width="220" height="50" rx="4" fill="#F1EDE4"/><text x="58" y="151" fill="#14243B">Bonjour!</text><rect x="140" y="200" width="220" height="50" rx="4" fill="#B9A477"/><text x="158" y="231" fill="#0B1120">Hi, from Indonesia</text><rect x="40" y="280" width="190" height="50" rx="4" fill="#F1EDE4"/><text x="58" y="311" fill="#14243B">…</text></g><text x="40" y="80" fill="#788CA8" font-family="DM Sans" font-size="12" letter-spacing="2">LEO BOT · AUG 2024</text>`,
+ music:`<rect width="400" height="500" fill="#171A20"/><circle cx="200" cy="230" r="130" fill="#0B1120"/><circle cx="200" cy="230" r="130" fill="none" stroke="#253B58" stroke-width="30" stroke-dasharray="1 5"/><circle cx="200" cy="230" r="36" fill="#B9A477"/><circle cx="200" cy="230" r="5" fill="#171A20"/><text x="200" y="420" text-anchor="middle" fill="#B8C2D1" font-family="Cormorant Garamond" font-size="24" font-style="italic">loud nights</text>`,
+ code:`<rect width="400" height="500" fill="#0B1120"/><g font-family="monospace" font-size="15"><text x="36" y="140" fill="#788CA8"># two timezones, one chat</text><text x="36" y="172" fill="#B8C2D1">us = [<tspan fill="#B9A477">"Indonesia"</tspan>,</text><text x="84" y="204" fill="#B9A477">"France·Algeria"<tspan fill="#B8C2D1">]</tspan></text><text x="36" y="252" fill="#B8C2D1"><tspan fill="#d98a6a">while</tspan> talking(us):</text><text x="68" y="284" fill="#F1EDE4">learn(); laugh()</text><text x="36" y="332" fill="#788CA8"># not forever,</text><text x="36" y="364" fill="#788CA8"># but real.</text></g>`,
+ anime:`<rect width="400" height="500" fill="#14243B"/>${rnd.slice(0,50).map(([a,b])=>`<circle cx="${200+a*190}" cy="${250+b*240}" r="${Math.abs(a*b)*1.6+.4}" fill="#F1EDE4" opacity=".7"/>`).join('')}<ellipse cx="200" cy="230" rx="170" ry="60" fill="none" stroke="#788CA8" stroke-width=".8" stroke-dasharray="3 6" transform="rotate(-18 200 230)"/><circle cx="200" cy="230" r="112" fill="#0B1120" stroke="#B9A477" stroke-width="2"/><circle cx="200" cy="230" r="98" fill="none" stroke="#253B58"/>${Array.from({length:12},(_,i)=>{const a=i/12*6.283,r1=i%3?88:80;return `<line x1="${200+Math.sin(a)*r1}" y1="${230-Math.cos(a)*r1}" x2="${200+Math.sin(a)*96}" y2="${230-Math.cos(a)*96}" stroke="#B9A477" stroke-width="${i%3?1:2}"/>`}).join('')}<line x1="200" y1="230" x2="200" y2="168" stroke="#F1EDE4" stroke-width="3" stroke-linecap="round"/><line x1="200" y1="230" x2="256" y2="262" stroke="#F1EDE4" stroke-width="2" stroke-linecap="round"/><line x1="200" y1="230" x2="150" y2="176" stroke="#B9A477" stroke-width="1" opacity=".6"/><circle cx="200" cy="230" r="5" fill="#B9A477"/><rect x="190" y="104" width="20" height="14" fill="#B9A477"/><circle cx="200" cy="98" r="9" fill="none" stroke="#B9A477" stroke-width="2"/><text x="200" y="420" text-anchor="middle" fill="#B8C2D1" font-family="Cormorant Garamond" font-size="24" font-style="italic">a matter of time</text>`,
+ classic:`<rect width="400" height="500" fill="#F1EDE4"/><g stroke="#2a2620" stroke-width="1">${[0,1,2,3,4].map(i=>`<line x1="40" x2="360" y1="${200+i*14}" y2="${200+i*14}"/>`).join('')}</g><g fill="#2a2620">${[[90,242],[140,228],[190,214],[240,221],[290,207]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="6" transform="rotate(-20 ${x} ${y})"/><line x1="${x+7}" y1="${y}" x2="${x+7}" y2="${y-44}" stroke="#2a2620" stroke-width="1.6"/>`).join('')}</g><text x="200" y="380" text-anchor="middle" fill="#7d6c45" font-family="Cormorant Garamond" font-size="24" font-style="italic">quiet nights</text>`,
+ sky:`<rect width="400" height="500" fill="#0B1120"/>${rnd.slice(0,80).map(([a,b])=>`<circle cx="${200+a*190}" cy="${250+b*240}" r="${Math.abs(a*b)*2+.4}" fill="#F1EDE4"/>`).join('')}<text x="200" y="260" text-anchor="middle" fill="#B9A477" font-family="Cormorant Garamond" font-size="64">12.12</text>`
+})[k];
+const ex=[
+ {k:'chat',no:'Exhibit 01',n:'First contact',c:'Late August 2024',t:'A little Telegram bot called Leo, a random match, and a first hello. The beginning of everything in this archive.'},
+ {k:'code',no:'Exhibit 02',n:'Two techies',c:'Many evenings',t:'Code, technology and long talks about how things work. The first language we shared.'},
+ {k:'music',no:'Exhibit 03',n:'Loud nights',c:'Helena · Gunslinger ♪',t:'Volume up. Some songs feel different when you know someone on the other side of the world is listening too. Press play, for old times\' sake.',songs:[['Helena','My Chemical Romance · 2004'],['Gunslinger','Avenged Sevenfold · 2007']]},
+ {k:'anime',no:'Exhibit 04',n:'Our favourite anime',c:'Steins;Gate',t:'Of all the anime we shared, Steins;Gate was our favourite: a story about time, choices, and how a single message can change everything. Fitting, somehow, for two people who met through one.',link:['View Steins;Gate ↗','https://myanimelist.net/anime/9253']},
+ {k:'classic',no:'Exhibit 05',n:'Quiet nights',c:'Classical music',t:'The other side of us: calm, slow, beautiful music for the nights when there was nothing to say.'},
+ {k:'sky',no:'Exhibit 06',n:'Twelve, twelve',c:'12 December 2026',t:'Today. A birthday, and the reason this little museum exists.'}
+];
+$('gal').innerHTML=ex.map((e,i)=>`<button class="ex" data-i="${i}" aria-label="${e.no}: ${e.n}"><span class="fr"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art(e.k)}</svg></span><span class="pl"><small>${e.no}</small><b>${e.n}</b><span>${e.c}</span></span></button>`).join('');
+const exs=[...$('gal').children];let li=0;
+exs.forEach(b=>b.onclick=()=>openLB(+b.dataset.i));
+const gstep=d=>{const w=exs[0].offsetWidth+26;$('gal').scrollBy({left:d*w,behavior:reduce?'auto':'smooth'})};
+$('gprev').onclick=()=>gstep(-1);$('gnext').onclick=()=>gstep(1);
+function openLB(i){li=(i+ex.length)%ex.length;const e=ex[li];
+ $('lbi').innerHTML=`<span class="fr"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art(e.k)}</svg></span><div><p class="lab">${e.no} · ${e.c}</p><h3>${e.n}</h3><p>${e.t}</p>${e.songs?`<div class="tracks">${e.songs.map(([n,a])=>{const q=encodeURIComponent(n+' '+a.split(' · ')[0]);return `<div class="trk"><span class="vin" aria-hidden="true"></span><div><b>${n}</b><small>${a}</small><div class="lk"><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">▶ Spotify</a><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">▶ YouTube</a></div></div></div>`}).join('')}<p class="tnote">Opens in Spotify or YouTube.</p></div>`:''}${e.link?`<div class="trk" style="grid-template-columns:1fr"><div class="lk"><a href="${e.link[1]}" target="_blank" rel="noopener">${e.link[0]}</a></div></div>`:''}<div class="lbn"><button class="ghost" id="lbp" aria-label="Previous exhibit">←</button><button class="ghost" id="lbn" aria-label="Next exhibit">→</button></div></div>`;
+ $('lb').classList.add('open');$('lbp').onclick=()=>lbStep(-1);$('lbn').onclick=()=>lbStep(1);$('lbx').focus()}
+function lbStep(d){openLB(li+d)}
+function closeLB(){$('lb').classList.remove('open')}
+$('lbx').onclick=closeLB;$('lb').onclick=e=>{if(e.target===$('lb'))closeLB()};
+
+/* ================= 08 LETTER ================= */
+$('env').onclick=()=>{const e=$('env');if(e.classList.contains('op'))return;e.classList.add('op');
+ setTimeout(()=>{e.style.display='none';$('paper').classList.add('show');$('paper').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},reduce?0:1100)};
+
+/* ================= 09 BEYOND ================= */
+const bm=['Your wish is in orbit now.','Vœu enregistré — it\'s on its way.','Another star, another wish. Bon anniversaire.'];let bc=0;
+$('shoot').onclick=()=>{for(let i=0;i<(reduce?1:3);i++)shooters.push({x:W*(.15+Math.random()*.5),y:H*(.05+Math.random()*.25),vx:6+Math.random()*4,vy:2.5+Math.random()*2,l:1+i*.25});$('bmsg').textContent=bm[bc++%bm.length]};
+hooks.beyond=()=>{if(!reduce)setTimeout(()=>shooters.push({x:W*.1,y:H*.1,vx:8,vy:3,l:1.2}),900)};
+
+/* ================= START ================= */
+const h=location.hash.slice(1);go(ids.includes(h)?h:'universe',true);
+if(!ids.includes(h))history.replaceState(null,'','#universe');
+}
+</script>
+</body>
+</html>
